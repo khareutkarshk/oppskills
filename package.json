@@ -1,0 +1,56 @@
+{
+  "name": "oppskills-core",
+  "version": "3.1.1",
+  "private": true,
+  "pnpm": {
+    "overrides": {
+      "csstype": "3.2.3"
+    }
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "start": "turbo start",
+    "dev:ui-webapp": "turbo run dev --filter=ui-webapp",
+    "dev:meet-webapp": "turbo run dev --filter=meet-webapp",
+    "dev:backend": "turbo run dev --filter=@oppskills/backend",
+    "build:backend": "turbo run build --filter=@oppskills/backend",
+    "build:ui-webapp": "turbo run build --filter=ui-webapp",
+    "build:meet-webapp": "turbo run build --filter=meet-webapp",
+    "db:dev": "turbo run dev --filter=@oppskills/db",
+    "db:migrate": "cd packages/database && pnpm exec prisma migrate dev",
+    "db:reset": "cd packages/database && pnpm exec prisma migrate reset --force",
+    "db:migrate:deploy": "cd packages/database && pnpm exec prisma migrate deploy",
+    "db:migrate:resolve": "cd packages/database && pnpm exec prisma migrate resolve",
+    "db:push": "cd packages/database && pnpm exec prisma db push",
+    "db:studio": "cd packages/database && pnpm exec prisma studio",
+    "db:generate": "cd packages/database && pnpm exec prisma generate",
+    "load-secrets": "echo \"loading secrets\" && node scripts/load-secrets.mjs",
+    "start:backend": "node apps/backend/dist/main.js",
+    "start:backend:with-migrations": "pnpm -C packages/database exec prisma migrate deploy && node apps/backend/dist/main.js",
+    "start:ui-webapp": "turbo run start --filter=ui-webapp",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "check-types": "turbo run check-types",
+    "doctor": "npx react-doctor@latest"
+  },
+  "dependencies": {
+    "@aws-sdk/client-secrets-manager": "^3.0.0",
+    "@aws-sdk/client-sts": "^3.0.0",
+    "@aws-sdk/credential-providers": "^3.0.0",
+    "@prisma/client": "^6.18.0",
+    "date-fns-tz": "^3.2.0",
+    "next-sitemap": "^4.2.3",
+    "prisma": "^6.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.13",
+    "concurrently": "^9.2.1",
+    "prettier": "^3.6.2",
+    "react-doctor": "^0.2.16",
+    "tsx": "^4.0.0",
+    "turbo": "^2.5.6",
+    "typescript": "5.9.2"
+  },
+  "packageManager": "pnpm@10.5.2"
+}

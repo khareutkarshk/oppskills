@@ -1,0 +1,32 @@
+name: (Deprecated) Deploy apps to Vercel
+
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "Deprecated. Use deploy-admin-vercel.yml or deploy-webapp-vercel.yml."
+        required: false
+        type: string
+        default: "deprecated"
+
+jobs:
+  deprecated:
+    runs-on: ubuntu-latest
+
+    env:
+      OPPSKILLS_CORE_DEV_USER: khareutkarshk
+      OPPSKILLS_CORE_DEV_EMAIL: khareu550@gmail.com
+      ORG_NAME: ${{ github.repository_owner }}
+      BRANCH_NAME: ${{ github.ref_name }}
+
+    steps:
+      - name: Deprecated workflow notice
+        run: |
+          echo "This workflow is deprecated."
+          echo "Use: .github/workflows/deploy-admin-vercel.yml and .github/workflows/deploy-webapp-vercel.yml"
+
+      # - name: Notify Google Chat
+      #   run: |
+      #     curl -X POST -H "Content-Type: application/json" \
+      #       -d '{"text": "Vercel deployment triggered for ${{ env.repo-name }}"}' \
+      #       "https://chat.googleapis.com/v1/spaces/AAAANEuBG5s/messages?key=AIzaSyDdI0hCZtE6vySjMm-WEfRq3CPzqKqqsHI&token=b_a2UEXL_09UdgMGhwapcUrYiYP8N2ubvxc7qSZdI1w"

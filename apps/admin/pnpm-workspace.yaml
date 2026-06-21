@@ -1,0 +1,7 @@
+minimumReleaseAge: 10080
+
+packages:
+  - .
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver
